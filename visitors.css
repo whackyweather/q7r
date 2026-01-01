@@ -1,0 +1,376 @@
+.visitors .small,
+.vcard .small,
+.vtop .small {
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.vlast,
+.vbox,
+.fig,
+.stay {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+.vlast .big,
+.fig .big,
+.stay .big {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-family: var(--mono);
+  line-height: 1.15;
+}
+.vlast .big {
+  color: var(--accent);
+}
+
+.visitors {
+  display: grid;
+  gap: 8px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px 10px;
+  min-width: 0;
+}
+.visitors .head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.visitors .switch {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+.visitors .switch .pill[aria-pressed='true'],
+.tabs .tab[aria-selected='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+.visitors h3,
+.vcard h3 {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.figs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.visitors .zeros {
+  display: grid;
+  gap: 8px;
+}
+.vglance {
+  display: grid;
+  gap: 12px;
+  --h: 44px;
+}
+.vbox > .name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.visitors .vrow {
+  font-size: 0.8rem;
+  gap: 6px;
+  grid-template-columns: minmax(0, 2.2fr) minmax(32px, 1fr) auto;
+}
+.visitors .line {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.visitors .line.warn,
+.vsays.warn,
+.vnote.warn {
+  color: var(--you);
+}
+.strip .visitors {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+  .vglance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vglance .trend {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) {
+  .vglance {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.8fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+  .vglance .trend {
+    grid-column: auto;
+  }
+}
+
+.cols {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.cols .plot {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  align-items: end;
+  height: var(--h, 96px);
+  padding-top: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.cols .col {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.cols .cbar {
+  position: relative;
+  width: 70%;
+  max-width: 24px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--next);
+}
+.cols .now .cbar {
+  background: var(--accent);
+}
+.cols .peak {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 1px;
+  font-size: 0.72rem;
+  font-family: var(--mono);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.cols .axis {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  font-size: 0.72rem;
+  font-family: var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.cols .axis span {
+  justify-self: center;
+}
+.cols .axis .at-start {
+  justify-self: start;
+}
+.cols .axis .at-end {
+  justify-self: end;
+}
+
+.vrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+.vrow .name {
+  overflow-wrap: anywhere;
+}
+.vrow .num {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: right;
+  min-width: 10ch;
+}
+.visitors .vrow .num {
+  min-width: 4ch;
+}
+.meter {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.meter .mfill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.sheet .list:has(.vtop) {
+  gap: 14px;
+}
+.vtop {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+}
+.vtop .vlast .big {
+  font-size: 1.9rem;
+}
+.vtop .figs .big {
+  font-size: 1.6rem;
+}
+@media (min-width: 700px) {
+  .vtop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+}
+.tabs .tab {
+  min-height: 40px;
+  padding: 4px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9rem;
+}
+.tabpanel {
+  display: grid;
+  gap: 12px;
+}
+.vcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.vcard {
+  background: var(--tile);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  --h: 96px;
+}
+.vcard.wide {
+  grid-column: 1 / -1;
+}
+.vnote,
+.vsays {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.vsays {
+  font-size: 0.9rem;
+  color: var(--fg);
+}
+.vcard .more {
+  justify-self: start;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.stays {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.stay .big {
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  .vcard .vrow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .vcard .vrow .meter {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.vday {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.vvisit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  font-size: 0.9rem;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.vvisit .time {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.vvisit .what {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+.vvisit .name {
+  font-weight: 600;
+}
+.vvisit .how {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.vpage {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 8px;
+  background: var(--panel);
+  --h: 72px;
+}
+.vpage summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.vpage summary .num {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.vpage .vcard {
+  padding: 0;
+  background: transparent;
+}
