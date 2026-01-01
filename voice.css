@@ -1,0 +1,250 @@
+:root {
+  --say-togod: #1b4f9c;
+  --say-togod-bg: #e7effb;
+  --say-note: #1d6b4b;
+  --say-note-bg: #e5f4ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --say-togod: #8db8f2;
+    --say-togod-bg: #16253a;
+    --say-note: #7fd3a8;
+    --say-note-bg: #14301f;
+  }
+}
+
+.phead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.nowhead.phead {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+.nowhead .sum {
+  min-width: 0;
+}
+.phead > .poke,
+.nowhead > .poke {
+  margin-left: auto;
+}
+.poke-note,
+.poked {
+  font-size: 0.78em;
+  color: var(--muted);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.poke {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: -3px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  color: var(--muted);
+  cursor: pointer;
+}
+.poke::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+.poke.poked::before {
+  background: currentColor;
+}
+.poke:hover {
+  background: var(--tile);
+}
+@media (pointer: coarse) {
+  .poke {
+    width: 44px;
+    height: 44px;
+    margin: -11px 0;
+  }
+}
+.poke-text {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+}
+.row > .poke {
+  align-self: center;
+}
+.row:has(> .poke) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.preview-row .checks {
+  font-weight: 650;
+  color: var(--fg);
+}
+.preview-row .checks::before {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  margin-right: 0.4em;
+  content: '';
+  border: 2px solid var(--muted);
+}
+.preview-row .checks.ok::before {
+  background: var(--muted);
+}
+.preview-row .checks.bad::before {
+  border-color: var(--blocked);
+  background: var(--blocked);
+}
+.preview-row .yesline {
+  font-weight: 650;
+  color: var(--fg);
+}
+.todo-yes.publish {
+  min-width: 96px;
+}
+
+.todo-yes.publish.sure {
+  white-space: pre-line;
+  text-align: center;
+  line-height: 1.2;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.say-boxes {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.say {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid var(--say-togod);
+  background: var(--say-togod-bg);
+}
+.say h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--say-togod);
+}
+.say .d {
+  margin: 0;
+}
+.say.note {
+  border-color: var(--say-note);
+  background: var(--say-note-bg);
+}
+.say.note h3 {
+  color: var(--say-note);
+}
+.say-field {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg);
+}
+.say-field:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 1px;
+}
+.say-send,
+.make-instruction {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  border: 2px solid currentColor;
+  background: var(--panel);
+  color: var(--say-togod);
+  justify-self: start;
+  cursor: pointer;
+}
+.say.note .say-send {
+  color: var(--say-note);
+}
+.make-instruction {
+  color: var(--say-togod);
+  font-weight: 600;
+  font-size: 15px;
+}
+.say-send:disabled,
+.make-instruction:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ask-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.ask-row {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--tile);
+}
+.ask-row .qs {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+.ask-row .qw {
+  overflow-wrap: anywhere;
+}
+.ask-row.instruction {
+  border-color: var(--say-togod);
+}
+.footrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.footrow .foot {
+  flex: 1;
+  min-width: 0;
+}
+#tell {
+  flex: none;
+}
+.tell-god {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 99px;
+  border: 1.5px solid var(--fg);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  .tell-god {
+    min-height: 44px;
+  }
+}
