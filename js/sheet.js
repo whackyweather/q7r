@@ -1,0 +1,48 @@
+import { $, el } from './dom.js';
+
+let back = null;
+let backPanel = null;
+
+export function openSheet(icon, title, fill) {
+  if ($('shade').hidden) {
+    back = document.activeElement;
+    backPanel = back?.closest('.panel, .strip') ?? null;
+    if (backPanel && !backPanel.hasAttribute('tabindex')) backPanel.setAttribute('tabindex', '-1');
+  }
+  const head = $('sheet-title');
+  head.replaceChildren();
+  if (icon) head.append(el('span', 'ic', icon));
+  head.append(title);
+  const list = $('sheet-list');
+  list.replaceChildren();
+  fill(list);
+  $('shade').hidden = false;
+  $('sheet-close').focus();
+}
+
+export function closeSheet() {
+  $('shade').hidden = true;
+
+  if (back && document.contains(back)) back.focus();
+  else if (backPanel && document.contains(backPanel)) backPanel.focus();
+  back = null;
+  backPanel = null;
+}
+
+function trapTab(e) {
+  if (e.key !== 'Tab' || !sheetOpen()) return;
+  const stops = [...$('shade').querySelectorAll('button:not([disabled]), a[href]')];
+  if (!stops.length) return;
+  const [first, last] = [stops[0], stops.at(-1)];
+  if (e.shiftKey && document.activeElement === first) (e.preventDefault(), last.focus());
+  else if (!e.shiftKey && document.activeElement === last) (e.preventDefault(), first.focus());
+}
+
+export const sheetOpen = () => !$('shade').hidden;
+
+export function setUpSheet() {
+  $('sheet-close').addEventListener('click', closeSheet);
+  $('shade').addEventListener('click', e => e.target === $('shade') && closeSheet());
+  document.addEventListener('keydown', e => e.key === 'Escape' && sheetOpen() && closeSheet());
+  document.addEventListener('keydown', trapTab);
+}

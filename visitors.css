@@ -1,0 +1,142 @@
+.visitors {
+  display: grid;
+  gap: 6px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.visitors .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.visitors h3,
+.vgroup h3 {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.figs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.fig,
+.stay {
+  display: grid;
+}
+.fig .big,
+.stay .big {
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+.fig .small,
+.stay .small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.visitors .zeros {
+  display: grid;
+  gap: 6px;
+}
+.visitors .body {
+  display: grid;
+  gap: 6px 16px;
+  align-items: center;
+}
+.chart {
+  display: grid;
+  gap: 2px;
+}
+.chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.visitors .chart svg {
+  max-height: 44px;
+}
+.chart .small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.strip .visitors {
+  grid-column: 1 / -1;
+}
+@media (min-width: 900px) {
+  .strip .visitors {
+    grid-column: span 4;
+  }
+  .visitors .body {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+.visitors .line {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.visitors .line.warn {
+  color: var(--you);
+}
+
+.vgroup {
+  display: grid;
+  gap: 6px;
+}
+.vrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+.vrow .name {
+  overflow-wrap: anywhere;
+}
+.vrow .num {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: right;
+}
+.meter {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.meter .fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.stays {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stay {
+  background: var(--tile);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.stay .big {
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  .vrow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .vrow .meter {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

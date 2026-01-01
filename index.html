@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="God">
+<meta name="theme-color" content="#eef1f4">
+<title>God</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="waiting.css">
+<link rel="stylesheet" href="visitors.css">
+<script type="module" src="js/away.js"></script>
+</head>
+<body>
+<main>
+  <section class="panel" aria-labelledby="h-pic">
+    <h2 id="h-pic">Everything, every chat <span class="n" id="stamp"></span></h2>
+    <div class="pie" id="pie"></div>
+    <button type="button" class="hours" id="hours" hidden></button>
+    <h2>Today</h2>
+    <div class="fill"><div class="today" id="today"></div></div>
+  </section>
+
+  <section class="panel first-on-phone" aria-labelledby="h-you">
+    <h2 id="h-you">Waiting for you <span class="n" id="you-n"></span></h2>
+    <div id="note"></div>
+    <div class="fill"><div class="todo" id="waiting"></div></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-prio">
+    <h2 id="h-prio">Your order</h2>
+    <div class="fill">
+      <div class="podium" id="podium"></div>
+      <div class="rest" id="rest"></div>
+    </div>
+  </section>
+
+  <div class="strip" id="strip">
+    <section class="visitors" id="visitors" aria-label="Website visitors" hidden></section>
+  </div>
+</main>
+
+<div class="shade" id="shade" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <header><b id="sheet-title"></b><button type="button" id="sheet-close">Close</button></header>
+    <div class="list" id="sheet-list"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
